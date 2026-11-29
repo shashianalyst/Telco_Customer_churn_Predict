@@ -112,6 +112,23 @@ Box & Split Violin Plots: Created task6_box_violin_plots.png to compare Monthlyc
 
 Pair Plot: Sampled 1,500 records to generate task6_pairplot_numeric.png across Tenure, Monthlycharges, and Totalcharges colored by Churn.
 
+Results
+Segmentation & Churn Patterns: Early-tenure (0-12m) month-to-month customers show a 51.35% churn rate, and high-charge 0-12m customers reach 73.74% churn, whereas multi-year contracts maintain churn rates below 13% across all tenure bands.
+
+Predictive Model Performance: On the held-out test set (1,409 records), the Logistic Regression baseline model achieved 80.70% accuracy, 65.94% precision, 56.42% recall, 60.81% F1-score, and 0.8419 ROC-AUC.
+
+Retention Targeting Output: Task 5 identified 229 active high-value customers (Monthlycharges >= $89.85) with elevated churn risk (Churn_Probability >= 0.45), accounting for $22,382.35 in monthly revenue and exported to task5_high_value_at_risk_customers.csv.
+
+Conclusion
+Customer churn in this telecom dataset is heavily concentrated among newer customers on flexible month-to-month contracts, electronic check payers, and higher-billing cohorts. Combining tenure- and charge-based segmentation with a transparent Logistic Regression churn model enables the business to prioritize retention outreach on high-value customers at greatest risk of leaving early, helping protect recurring revenue and long-term customer lifetime value.
+
+Future Work
+Model Experimentation & Tuning: Compare Logistic Regression against tree-based and ensemble models (such as Random Forest, Gradient Boosting, or XGBoost) and tune classification probability thresholds to improve recall for at-risk churners.
+
+Feature Engineering: Add interaction terms (e.g., tenure-to-contract ratios, add-on service counts, or average revenue per tenure month) to capture non-linear churn behavior.
+
+Interactive Dashboard & Deployment: Build an interactive BI dashboard (e.g., Power BI or Streamlit) to track churn KPIs, segment risk, and high-value at-risk watchlists in real time.
+
 How to Run
 Install the required libraries:
 
