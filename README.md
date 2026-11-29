@@ -7,7 +7,7 @@ An end-to-end data analysis and machine learning project built on the **Telco Cu
 ## Project Overview
 
 - **Objective:** Analyze customer churn patterns in a telecommunications dataset, build a predictive classification model, estimate customer value, and recommend actionable retention measures[cite: 6].
-- **Dataset:** `Telco_Customer_Churn_Dataset  (1).csv` (`7,043` rows, `21` columns, `0` duplicate records).
+- **Dataset:** `Telco_Customer_Churn_Dataset.csv` (`7,043` rows, `21` columns, `0` duplicate records).
 - **Tech Stack:** Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn[cite: 19, 21, 24].
 
 ---
