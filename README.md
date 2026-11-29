@@ -42,6 +42,15 @@ The goal of this project is to analyze historical customer data from a telecom p
 - **Machine Learning:** `scikit-learn` (`StandardScaler`, `LogisticRegression`, `train_test_split`, and evaluation metrics)
 
 ---
+## Key Insights
+
+- **Overall Churn & Tenure Gap:** Out of `7,043` customers, `26.54%` (`1,869`) churned. Churned customers stay for an average of `17.98` months compared to `37.57` months for retained customers, showing that early-tenure retention is critical.
+- **Contract Lock-In Effect:** **Month-to-month** contracts experience a `42.71%` churn rate, rising to `51.35%` among new (`0-12m`) month-to-month customers—whereas **One-year** (`11.27%`) and **Two-year** (`2.83%`) contracts have drastically lower churn.
+- **Payment Method & Demographics:** **Electronic check** users show the highest churn (`45.29%`) compared to automated payments (`15.24%` for credit card and `16.71%` for bank transfer). **Senior citizens** also churn at a higher rate (`41.68%` vs. `23.61%` for non-seniors).
+- **Model Performance & Key Drivers:** The **Logistic Regression** model achieves `80.70%` accuracy and `0.8419` ROC-AUC (`65.94%` precision, `56.42%` recall, `60.81%` F1-score). Longer `Tenure` and multi-year contracts reduce churn risk, while `Fiber optic` service and higher monthly billing are associated with higher churn likelihood.
+- **LTV & High-Value Revenue at Risk:** Retained customers generate a higher average realized LTV (`$2,549.91`) than churned customers (`$1,531.80`). Among active customers in the top `25%` of monthly charges (`>= $89.85`), `229` high-value customers have a predicted churn probability `>= 0.45`, representing `$22,382.35` in monthly recurring revenue at risk.
+
+---
 
 ## Repository Structure
 
