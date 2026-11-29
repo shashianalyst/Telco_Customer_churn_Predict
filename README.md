@@ -1,1 +1,73 @@
 # Telco_Customer_churn_Predict
+
+An end-to-end data analysis and machine learning project built on the **Telco Customer Churn Dataset** (`7,043` customer records across `21` features) to identify churn drivers, segment customers, predict churn risk, and propose retention strategies[cite: 19, 20, 21, 24].
+
+---
+
+## Project Overview
+
+- **Objective:** Analyze customer churn patterns in a telecommunications dataset, build a predictive classification model, estimate customer value, and recommend actionable retention measures[cite: 6].
+- **Dataset:** `Telco_Customer_Churn_Dataset  (1).csv` (`7,043` rows, `21` columns, `0` duplicate records).
+- **Tech Stack:** Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn[cite: 19, 21, 24].
+
+---
+
+## Repository Structure
+
+```text
+├── Telco_Customer_Churn_Dataset.csv
+├── Task_1_Data_Cleaning_and_Preprocessing.py
+├── Task_2_Exploratory_Data_Analysis.py
+├── Task_3_Customer_Segmentation.py
+
+Step-by-Step Process & Methodology
+Task 1: Data Cleaning and Preprocessing (Task_1_Data_Cleaning_and_Preprocessing.py)
+Load & Deduplicate: Loaded the raw CSV dataset and verified 0 duplicate rows.
+
+Handle Missing Values: Converted Totalcharges from string to numeric (errors="coerce"), identifying 11 blank entries (all corresponding to customers with Tenure == 0) and imputing them with 0.0.
+
+Target & Feature Encoding: Mapped Churn (Yes -> 1, No -> 0) and applied One-Hot Encoding (drop_first=True) to categorical variables.
+
+Feature Scaling: Standardized continuous numerical columns (Tenure, Monthlycharges, Totalcharges) using StandardScaler.
+
+Export Outputs: Saved task1_cleaned_telco_data.csv and task1_preprocessed_encoded_data.csv.
+
+Task 2: Exploratory Data Analysis (Task_2_Exploratory_Data_Analysis.py)
+Overall Churn Rate: Computed the overall churn rate (26.54%, or 1,869 churned out of 7,043 customers).
+
+Demographic & Billing Breakdown: Analyzed churn rates across demographics (Gender, Seniorcitizen, Partner, Dependents), Contract types, and Paymentmethod categories.
+
+Tenure Analysis: Compared tenure distributions (mean, median, min, max, std) between churned and retained customers.
+
+Visualization: Generated a 4-panel overview chart (task2_eda_overview.png) covering churn distribution, contract churn, payment method churn, and tenure histograms.
+
+Task 3: Customer Segmentation (Task_3_Customer_Segmentation.py)
+Tenure & Charge Bucketing: Grouped customers into tenure cohorts (0-12m (New), 13-24m (Growing), 25-48m (Established), 49m+ (Loyal)) and monthly charge terciles (Low Charge, Medium Charge, High Charge).
+
+Cross-Segment Churn Analysis: Aggregated customer counts, churned counts, churn rates (%), and average monthly charges across Tenure_Group × Contract and Tenure_Group × Charge_Tier.
+
+Visualization: Exported heatmaps (task3_segmentation_heatmaps.png) highlighting high-risk segments.
+
+Task 4: Churn Prediction Model (Task_4_Churn_Prediction_Model.py)
+Train-Test Split: Split encoded features (X) and binary target (y) using an 80/20 stratified split (random_state=42).
+
+Model Training: Fitted a scaled Logistic Regression classifier (max_iter=1000).
+
+Model Evaluation: Evaluated performance using Accuracy (80.70%), Precision (65.94%), Recall (56.42%), F1-Score (60.81%), ROC-AUC (0.8419), and a full classification report.
+
+Feature Drivers & Visualization: Extracted standardized model coefficients and odds ratios, and saved task4_model_evaluation.png (confusion matrix + top positive/negative drivers).
+
+Task 5: Customer Retention Strategies & LTV (Task_5_Customer_Retention_Strategies.py)
+Churn Scoring & Realized LTV: Scored churn probabilities across all customers and evaluated realized lifetime value (Totalcharges) by churn status.
+
+High-Value At-Risk Identification: Filtered active customers (Churn == "No") in the top 25% of monthly charges (>= 75th percentile) with elevated predicted churn probability (>= 0.45), exporting task5_high_value_at_risk_customers.csv.
+
+Retention Actions: Recommended targeted onboarding and contract-upgrade incentives for early-tenure month-to-month users, auto-pay adoption perks for electronic check users, and add-on service bundles for fiber optic customers.
+
+Task 6: Deeper Visualizations (Task_6_Visualizations.py)
+Box & Split Violin Plots: Created task6_box_violin_plots.png to compare Monthlycharges across churn status and Tenure distributions across contract types split by churn.
+
+Pair Plot: Sampled 1,500 records to generate task6_pairplot_numeric.png across Tenure, Monthlycharges, and Totalcharges colored by Churn.
+├── Task_4_Churn_Prediction_Model.py
+├── Task_5_Customer_Retention_Strategies.py
+└── Task_6_Visualizations.py
