@@ -1,14 +1,45 @@
-# Telco_Customer_churn_Predict
+# Telco Customer Churn Analysis and Prediction
 
-An end-to-end data analysis and machine learning project built on the **Telco Customer Churn Dataset** (`7,043` customer records across `21` features) to identify churn drivers, segment customers, predict churn risk, and propose retention strategies[cite: 19, 20, 21, 24].
+An end-to-end data analysis and machine learning project built on the **Telco Customer Churn Dataset** (`7,043` customer records across `21` features) to identify churn drivers, segment customers, predict churn risk, and propose retention strategies.
+
+---
+
+## Problem Statement
+
+Telecommunications companies face significant revenue loss when customers cancel their subscriptions (**customer churn**), as acquiring a new customer costs considerably more than retaining an existing one. Without clear visibility into *why* customers leave or *which* high-value segments are most vulnerable, retention efforts remain reactive and inefficient.
+
+The goal of this project is to analyze historical customer data from a telecom provider (`Telco_Customer_Churn_Dataset  (1).csv`) to uncover key churn drivers across demographics, contracts, billing, and tenure; group customers into actionable segments; build a predictive model to flag at-risk customers; and propose data-backed retention strategies to reduce churn and protect customer lifetime value (LTV).
 
 ---
 
 ## Project Overview
 
-- **Objective:** Analyze customer churn patterns in a telecommunications dataset, build a predictive classification model, estimate customer value, and recommend actionable retention measures[cite: 6].
+- **Objective:** Analyze customer churn patterns in a telecommunications dataset, build a predictive classification model, estimate customer value, and recommend actionable retention measures.
 - **Dataset:** `Telco_Customer_Churn_Dataset.csv` (`7,043` rows, `21` columns, `0` duplicate records).
-- **Tech Stack:** Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn[cite: 19, 21, 24].
+- **Tech Stack:** Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn.
+
+---
+
+## Dataset
+
+- **File Name:** `Telco_Customer_Churn_Dataset.csv`
+- **Size:** `7,043` rows and `21` columns (`0` duplicate rows).
+- **Target Variable:** `Churn` (`Yes` / `No`), with an overall churn rate of `26.54%` (`1,869` churned customers).
+- **Data Quality Note:** `Totalcharges` contains `11` blank entries corresponding to customers with `Tenure == 0`, which are converted to numeric and imputed with `0.0` during preprocessing.
+- **Key Feature Groups (`21` Columns):**
+  - **Customer & Demographics:** `Customerid`, `Gender`, `Seniorcitizen`, `Partner`, `Dependents`
+  - **Account & Tenure:** `Tenure` (in months), `Contract` (`Month-to-month`, `One year`, `Two year`), `Paperlessbilling`, `Paymentmethod`
+  - **Subscribed Services:** `Phoneservice`, `Multiplelines`, `Internetservice`, `Onlinesecurity`, `Onlinebackup`, `Deviceprotection`, `Techsupport`, `Streamingtv`, `Streamingmovies`
+  - **Billing & Target:** `Monthlycharges`, `Totalcharges`, `Churn`
+
+---
+
+## Tools and Technology
+
+- **Programming Language:** Python
+- **Data Manipulation & Preprocessing:** `pandas`, `numpy`
+- **Data Visualization:** `matplotlib`, `seaborn`
+- **Machine Learning:** `scikit-learn` (`StandardScaler`, `LogisticRegression`, `train_test_split`, and evaluation metrics)
 
 ---
 
@@ -19,6 +50,9 @@ An end-to-end data analysis and machine learning project built on the **Telco Cu
 ├── Task_1_Data_Cleaning_and_Preprocessing.py
 ├── Task_2_Exploratory_Data_Analysis.py
 ├── Task_3_Customer_Segmentation.py
+├── Task_4_Churn_Prediction_Model.py
+├── Task_5_Customer_Retention_Strategies.py
+└── Task_6_Visualizations.py
 
 Step-by-Step Process & Methodology
 Task 1: Data Cleaning and Preprocessing (Task_1_Data_Cleaning_and_Preprocessing.py)
@@ -68,6 +102,20 @@ Task 6: Deeper Visualizations (Task_6_Visualizations.py)
 Box & Split Violin Plots: Created task6_box_violin_plots.png to compare Monthlycharges across churn status and Tenure distributions across contract types split by churn.
 
 Pair Plot: Sampled 1,500 records to generate task6_pairplot_numeric.png across Tenure, Monthlycharges, and Totalcharges colored by Churn.
-├── Task_4_Churn_Prediction_Model.py
-├── Task_5_Customer_Retention_Strategies.py
-└── Task_6_Visualizations.py
+
+How to Run
+Install the required libraries:
+
+Bash
+pip install pandas numpy matplotlib seaborn scikit-learn
+Place Telco_Customer_Churn_Dataset.csv in the same directory as the task scripts.
+
+Run any individual task script directly:
+
+Bash
+python Task_1_Data_Cleaning_and_Preprocessing.py
+python Task_2_Exploratory_Data_Analysis.py
+python Task_3_Customer_Segmentation.py
+python Task_4_Churn_Prediction_Model.py
+python Task_5_Customer_Retention_Strategies.py
+python Task_6_Visualizations.py
